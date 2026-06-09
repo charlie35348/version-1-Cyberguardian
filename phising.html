@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Phishing Patrol</title>
+<link rel="stylesheet" href="style.css"> 
+</head>
+<marquee  direction="left" loop="infinite" bgcolor="skyblue"  style="color:black ; font-size:20px; font-weight:bold;" >Learn about online threats and how to stay safe!
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Learn about online threats and how to stay safe!
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Learn about online threats and how to stay safe!
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Learn about online threats and how to stay safe!
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Learn about online threats and how to stay safe!
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Learn about online threats and how to stay safe!
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Learn about online threats and how to stay safe!
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Learn about online threats and how to stay safe!
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Learn about online threats and how to stay safe!
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Learn about online threats and how to stay safe!
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Learn about online threats and how to stay safe!
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Learn about online threats and how to stay safe!
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Learn about online threats and how to stay safe!
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Learn about online threats and how to stay safe!
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Learn about online threats and how to stay safe!
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Learn about online threats and how to stay safe!
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Learn about online threats and how to stay safe!
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Learn about online threats and how to stay safe!
+
+</marquee>
+<body>
+<img src="team logo.png" alt="Logo" class="logo">
+
+<div id="scenario"></div>
+<div class="options" id="options"></div>
+
+<p id="msg"></p>
+<p class="result" id="score"></p>
+
+
+<div id="quiz"></div>
+<script> // same concept from password.html but with different questions and options//
+let i = 0, points = 0;
+
+const data = [
+  {
+q:`URGENT! Your PayPal limited! Click link now.`,
+opts:["Mark as THREAT","Mark SAFE","Ignore","Escalate"],
+ans:0
+},
+{
+q:`Amazon asks password via email.`,
+opts:["Safe","Phishing","Ignore","Forward"],
+ans:1
+},
+{
+q:`Bank link asking login urgently`,
+opts:["Legit","Fake","Ignore","Reply"],
+ans:1
+},
+{
+q:`Lottery email win`,
+opts:["Real","Fake","Respond","Share"],
+ans:1
+},
+{
+q:`Unknown sender asking OTP`,
+opts:["Safe","Fake","Send","Ignore"],
+ans:1
+}
+];
+
+function load() {
+  let q = data[i];
+  let html = `<h3>${q.q}</h3>`;
+  
+  q.opts.forEach((opt, index) => {
+    html += `<button onclick="check(${index})">${opt}</button><br>`;
+  });
+
+  document.getElementById("quiz").innerHTML = html;
+}
+
+function check(index) {
+  if (index === data[i].ans) {
+    points++;
+  }
+  next();
+}
+
+function next() {
+  if (i < data.length - 1) {
+    i++;
+    load();
+  } else {
+    let feedback = "";
+
+    // feedback based on score
+    if (points === 0) {
+      feedback = "You need to learn more — you are highly vulnerable to cyber threats.";
+    } else if (points === 1) {
+      feedback = "Basic awareness, but you are still at high risk of phishing attacks.";
+    } else if (points === 2) {
+      feedback = "You have some knowledge, but need improvement to stay safe online.";
+    } else if (points === 3) {
+      feedback = "Good effort! You understand some threats but should stay more alert.";
+    } else if (points === 4) {
+      feedback = "Very good! You have strong awareness of cyber threats.";
+    } else if (points === 5) {
+      feedback = "Excellent! You have great knowledge and can confidently identify threats.";
+    }
+
+    document.getElementById("quiz").innerHTML = `
+      <h2>Score: ${points}/${data.length}</h2>
+      <p>${feedback}</p>
+    `;
+  }
+}
+
+function prev() {
+  if (i > 0) {
+    i--;
+    load();
+  }
+}
+
+// load first question
+load();
+</script>
+<div class="nav">
+  <button  class="nav-btn" onclick="prev()">Previous</button>
+  <button class="nav-btn" onclick="next()">Next</button><br><br>
+  <button class="back-btn" onclick="location.href='threats.html'">Back To Threats</button>
+
+</div>
+</body>
+</html>
